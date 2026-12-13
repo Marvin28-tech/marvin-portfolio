@@ -1,0 +1,465 @@
+/* DeveloperBook 3D Realistic Book Styling */
+
+.book-wrapper {
+  perspective: 1600px;
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+/* Outer hardcover binder */
+.book-cover {
+  position: relative;
+  border-radius: 28px;
+  padding: 16px;
+  background: linear-gradient(135deg, #181d2f 0%, #0f1322 50%, #151a2c 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.6),
+    0 10px 24px -8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.light-mode .book-cover {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 50%, #d8e1eb 100%);
+  border-color: rgba(100, 116, 139, 0.28);
+  box-shadow:
+    0 25px 50px -15px rgba(15, 23, 42, 0.15),
+    0 10px 20px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Simulated stacked page edges on left and right */
+.book-pages-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0f1423;
+  transform-style: preserve-3d;
+  perspective: 2500px;
+  box-shadow:
+    -6px 0 0 -2px rgba(255, 255, 255, 0.04),
+    -12px 0 0 -4px rgba(255, 255, 255, 0.02),
+    6px 0 0 -2px rgba(255, 255, 255, 0.04),
+    12px 0 0 -4px rgba(255, 255, 255, 0.02);
+}
+
+.light-mode .book-pages-container {
+  background: #fdfcf9;
+  box-shadow:
+    -6px 0 0 -2px #e8e5dc,
+    -12px 0 0 -4px #d8d4c7,
+    6px 0 0 -2px #e8e5dc,
+    12px 0 0 -4px #d8d4c7;
+}
+
+/* Central spine crease */
+.book-spine-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 20;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.15) 30%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.15) 70%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+.light-mode .book-spine-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.06) 30%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.06) 70%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+}
+
+/* Hanging silk bookmark ribbon */
+.book-ribbon {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 90px;
+  z-index: 25;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.book-ribbon-body {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(180deg, #7c3aed 0%, #6366f1 70%, #4f46e5 100%);
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.light-mode .book-ribbon-body {
+  background: linear-gradient(180deg, #6d28d9 0%, #7c3aed 70%, #5b21b6 100%);
+}
+
+.book-ribbon-tip {
+  width: 0;
+  height: 0;
+  border-left: 11px solid #4f46e5;
+  border-right: 11px solid #4f46e5;
+  border-bottom: 10px solid transparent;
+}
+
+.light-mode .book-ribbon-tip {
+  border-left-color: #5b21b6;
+  border-right-color: #5b21b6;
+}
+
+/* Page surface styling */
+.book-page {
+  position: relative;
+  background: rgba(17, 22, 38, 0.94);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.light-mode .book-page {
+  background: #fdfbf7;
+  background-image: radial-gradient(rgba(100, 116, 139, 0.05) 1px, transparent 1px);
+}
+
+/* Left page inner shadow along the binding */
+.book-page-left {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.light-mode .book-page-left {
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Chapter navigation pill */
+.chapter-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+}
+
+.chapter-pill:hover {
+  color: #e2e8f0;
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.chapter-pill-active {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+}
+
+.light-mode .chapter-pill {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(100, 116, 139, 0.2);
+  color: #475569;
+}
+
+.light-mode .chapter-pill:hover {
+  color: #0f172a;
+  border-color: rgba(124, 58, 237, 0.5);
+}
+
+.light-mode .chapter-pill-active {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+/* Quote Box inside Book */
+.book-quote {
+  border-left: 3px solid #8b5cf6;
+  padding-left: 14px;
+  font-style: italic;
+  color: #cbd5e1;
+}
+
+.light-mode .book-quote {
+  border-left-color: #7c3aed;
+  color: #334155;
+}
+
+/* Callout badge */
+.book-kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #a78bfa;
+}
+
+.light-mode .book-kicker {
+  color: #6d28d9;
+}
+
+/* Book turn button */
+.book-turn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.book-turn-btn:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.book-turn-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.light-mode .book-turn-btn {
+  background: #ffffff;
+  border-color: rgba(100, 116, 139, 0.25);
+  color: #334155;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.light-mode .book-turn-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+/* ===== Real 3D Page Turn Animation System ===== */
+
+.dynamic-spine-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 28;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    transparent 80%
+  );
+}
+
+.light-mode .dynamic-spine-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    transparent 80%
+  );
+}
+
+/* 3D Flipping Leaf */
+.flipping-leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 35;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flipping-leaf-next {
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+}
+
+.flipping-leaf-prev {
+  left: 0;
+  width: 50%;
+  transform-origin: right center;
+}
+
+@media (max-width: 767px) {
+  .flipping-leaf-next {
+    left: 0;
+    width: 100%;
+    transform-origin: left center;
+  }
+  .flipping-leaf-prev {
+    left: 0;
+    width: 100%;
+    transform-origin: right center;
+  }
+}
+
+/* Front & Back Faces of the Turning Leaf */
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.4);
+}
+
+.leaf-face-front {
+  transform: rotateY(0deg);
+}
+
+.leaf-face-back {
+  transform: rotateY(180deg);
+}
+
+.leaf-face-back-prev {
+  transform: rotateY(-180deg);
+}
+
+/* Realistic Dynamic Lighting / Curvature Shadow Overlays */
+.leaf-shadow-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.leaf-shadow-front {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.18) 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(0, 0, 0, 0.25) 75%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.leaf-shadow-back {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.18) 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(0, 0, 0, 0.25) 75%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.light-mode .leaf-shadow-front {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.08) 20%,
+    rgba(255, 255, 255, 0.5) 45%,
+    rgba(0, 0, 0, 0.12) 75%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+.light-mode .leaf-shadow-back {
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.08) 20%,
+    rgba(255, 255, 255, 0.5) 45%,
+    rgba(0, 0, 0, 0.12) 75%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* Edge shadow cast upon the page underneath */
+.leaf-edge-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.leaf-edge-shadow-right {
+  right: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.leaf-edge-shadow-left {
+  left: 0;
+  background: linear-gradient(270deg, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* Dog-ear Page Flip Corner Hint */
+.page-dogear {
+  position: absolute;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a78bfa;
+  cursor: pointer;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  transition: all 0.25s ease;
+  z-index: 15;
+}
+
+.page-dogear-right {
+  right: 12px;
+}
+
+.page-dogear-left {
+  left: 12px;
+}
+
+.page-dogear:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+
+.light-mode .page-dogear {
+  color: #6d28d9;
+  background: rgba(109, 40, 217, 0.07);
+  border-color: rgba(109, 40, 217, 0.2);
+}
+
+.light-mode .page-dogear:hover {
+  background: rgba(109, 40, 217, 0.15);
+  border-color: #7c3aed;
+  color: #5b21b6;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.15);
+}
